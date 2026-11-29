@@ -66,7 +66,7 @@ export default function Pagamento() {
         toast("Pagamento aprovado.");
         navegar(f.tipo === "CORPORATIVA" ? destino : f.tipo === "UPGRADE" ? "/app/planos" : destino);
       } else {
-        setErro(`Pagamento recusado: ${r.motivo_recusa ?? "tente outro cartão"}.`);
+        setErro(`Pagamento recusado: ${(r.motivo_recusa ?? "tente outro cartão").replace(/\.$/, "")}. Tente outro cartão ou pague com PIX.`);
         fatura.recarregar();
       }
     } catch (err) {

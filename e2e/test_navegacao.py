@@ -26,8 +26,8 @@ RESULTADOS: list[tuple[str, bool, str]] = []
 
 def gerar_cpf() -> str:
     base = [random.randint(0, 9) for _ in range(9)]
-    d1 = (sum(n * p for n, p in zip(base, range(10, 1, -1))) * 10) % 11 % 10
-    d2 = (sum(n * p for n, p in zip(base + [d1], range(11, 1, -1))) * 10) % 11 % 10
+    d1 = (sum(n * p for n, p in zip(base, range(10, 1, -1), strict=False)) * 10) % 11 % 10
+    d2 = (sum(n * p for n, p in zip(base + [d1], range(11, 1, -1), strict=False)) * 10) % 11 % 10
     return "".join(map(str, base + [d1, d2]))
 
 

@@ -188,14 +188,14 @@ def _sem_acento(texto: str) -> str:
 
 
 def _dv(numeros: list[int], pesos: list[int]) -> int:
-    resto = sum(n * p for n, p in zip(numeros, pesos)) % 11
+    resto = sum(n * p for n, p in zip(numeros, pesos, strict=False)) % 11
     return 0 if resto < 2 else 11 - resto
 
 
 def gerar_cpf(rng: random.Random) -> str:
     base = [rng.randint(0, 9) for _ in range(9)]
-    d1 = (sum(n * p for n, p in zip(base, range(10, 1, -1))) * 10) % 11 % 10
-    d2 = (sum(n * p for n, p in zip(base + [d1], range(11, 1, -1))) * 10) % 11 % 10
+    d1 = (sum(n * p for n, p in zip(base, range(10, 1, -1), strict=False)) * 10) % 11 % 10
+    d2 = (sum(n * p for n, p in zip(base + [d1], range(11, 1, -1), strict=False)) * 10) % 11 % 10
     return "".join(map(str, base + [d1, d2]))
 
 

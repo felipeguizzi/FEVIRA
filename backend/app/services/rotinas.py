@@ -73,7 +73,7 @@ def renovar_assinaturas(db: Session) -> dict:
                       f"Sua mensalidade de {brl(fatura.valor)} vence em {fatura.vencimento:%d/%m/%Y}.",
                       link=f"/app/pagamento/{fatura.id}")
 
-    for empresa_id, assinaturas in por_empresa.items():
+    for assinaturas in por_empresa.values():
         empresa = assinaturas[0].empresa
         responsavel = next((u for u in empresa.usuarios if u.perfil.value == "EMPRESA"), None)
         fatura = gerar_fatura_corporativa(db, empresa, assinaturas, "Mensalidade corporativa", responsavel)
