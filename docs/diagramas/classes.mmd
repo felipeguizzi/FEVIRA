@@ -1,0 +1,173 @@
+classDiagram
+  class Usuario {
+    +int id
+    +str nome
+    +str email
+    +Perfil perfil
+    +str cpf_criptografado
+    +date data_nascimento
+    +float latitude
+    +float longitude
+    +bool ativo
+    +autenticar(senha) bool
+    +trocarSenha(atual, nova)
+    +exportarDados() JSON
+    +anonimizar()
+  }
+  class PerfilSaude {
+    +FrequenciaUso frequencia_uso
+    +list condicoes_cronicas
+    +list especialidades_interesse
+    +float orcamento_mensal
+    +bool prefere_hospitais
+  }
+  class Empresa {
+    +str razao_social
+    +str cnpj
+    +definirPlano(plano)
+    +adicionarColaborador(dados)
+    +gerarFaturaCorporativa() Fatura
+    +descontoVolume() int
+  }
+  class Plano {
+    +str nome
+    +int nivel
+    +float preco_mensal
+    +int limite_consultas_mes
+    +int limite_exames_mes
+    +bool inclui_pronto_socorro
+    +cobre(unidade) bool
+  }
+  class Unidade {
+    +str nome
+    +TipoUnidade tipo
+    +str cnpj
+    +int nivel_rede
+    +float latitude
+    +float longitude
+    +int capacidade_por_horario
+    +bool pronto_socorro_24h
+    +horariosDisponiveis(dia) list
+    +distanciaAte(lat, lng) float
+  }
+  class Servico {
+    +str nome
+    +Categoria categoria
+  }
+  class Assinatura {
+    +StatusAssinatura status
+    +datetime inicio_em
+    +datetime fim_periodo_em
+    +bool cancelar_no_fim
+    +contratar(plano) Fatura
+    +alterarPlano(novo) dict
+    +cancelar()
+    +renovar()
+    +suspender()
+  }
+  class Fatura {
+    +TipoFatura tipo
+    +str competencia
+    +float valor
+    +date vencimento
+    +StatusFatura status
+    +pagar(metodo) Pagamento
+    +marcarVencida()
+  }
+  class ItemFatura {
+    +str descricao
+    +float valor
+  }
+  class Pagamento {
+    +MetodoPagamento metodo
+    +StatusPagamento status
+    +str transacao_id
+    +str final_cartao
+    +str pix_copia_cola
+    +confirmar()
+  }
+  class MetodoPagamento {
+    +str token_gateway
+    +str bandeira
+    +str final_cartao
+  }
+  class Carteirinha {
+    +str numero
+    +gerarQrToken() str
+    +validar(codigo, unidade) dict
+  }
+  class Agendamento {
+    +datetime data_hora
+    +StatusAgendamento status
+    +str observacoes
+    +agendar()
+    +cancelar()
+    +concluir(status)
+  }
+  class Utilizacao {
+    +TipoUtilizacao tipo
+    +str descricao
+    +datetime data
+  }
+  class Avaliacao {
+    +int nota
+    +str comentario
+  }
+  class Notificacao {
+    +str titulo
+    +str mensagem
+    +bool lida
+  }
+  class Ticket {
+    +str assunto
+    +StatusTicket status
+    +responder(texto)
+  }
+  class MensagemTicket { +str texto }
+  class InteracaoAssistente {
+    +str pergunta
+    +str intencao
+    +float confianca
+  }
+  class LogAuditoria {
+    +str acao
+    +str entidade
+    +str detalhes
+    +str ip
+  }
+  class Recomendador {
+    <<serviço de IA>>
+    +recomendarPlanos(usuario) list
+    +recomendarUnidades(usuario, lat, lng) list
+  }
+  class Assistente {
+    <<serviço de IA>>
+    +classificar(texto) intencao
+    +responder(usuario, mensagem) Resposta
+  }
+  Usuario "1" -- "0..1" PerfilSaude
+  Empresa "1" -- "0..*" Usuario : colaboradores
+  Unidade "1" -- "0..*" Usuario : parceiros
+  Usuario "1" -- "0..*" Assinatura
+  Plano "1" -- "0..*" Assinatura
+  Empresa "0..1" -- "0..*" Assinatura
+  Fatura "1" *-- "1..*" ItemFatura
+  ItemFatura "0..*" -- "1" Assinatura
+  Fatura "1" -- "0..*" Pagamento
+  Usuario "1" -- "0..*" MetodoPagamento
+  Usuario "1" -- "0..1" Carteirinha
+  Unidade "0..*" -- "1..*" Servico
+  Usuario "1" -- "0..*" Agendamento
+  Unidade "1" -- "0..*" Agendamento
+  Servico "1" -- "0..*" Agendamento
+  Agendamento "1" -- "0..1" Utilizacao
+  Agendamento "1" -- "0..1" Avaliacao
+  Usuario "1" -- "0..*" Notificacao
+  Usuario "1" -- "0..*" Ticket
+  Ticket "1" *-- "1..*" MensagemTicket
+  Usuario "1" -- "0..*" InteracaoAssistente
+  Usuario "0..1" -- "0..*" LogAuditoria
+  Recomendador ..> PerfilSaude : usa
+  Recomendador ..> Utilizacao : usa
+  Recomendador ..> Avaliacao : usa
+  Assistente ..> Recomendador : usa

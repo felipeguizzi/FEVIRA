@@ -1,0 +1,33 @@
+flowchart LR
+  subgraph Clientes["Clientes"]
+    W["Navegador (Web)"]
+    M["Celular Android / iOS<br/>(PWA instalável)"]
+  end
+  subgraph Front["Frontend – React 19 + TypeScript (Vite)"]
+    UI["Telas por perfil<br/>Beneficiário · Empresa · Parceiro · Admin"]
+    SW["Service Worker<br/>(instalação e cache da interface)"]
+  end
+  subgraph Back["Backend – Python 3 + FastAPI"]
+    R["Rotas REST /api<br/>(OpenAPI / Swagger)"]
+    SEG["Segurança<br/>JWT · bcrypt · Fernet · perfis"]
+    S["Serviços de regras de negócio<br/>assinaturas · pagamentos · agenda ·<br/>carteirinha · relatórios · notificações"]
+    IA["Componente de IA (scikit-learn)<br/>Recomendador híbrido + Assistente NLP"]
+    AG["Agendador de rotinas<br/>renovação · inadimplência · lembretes"]
+    AUD["Auditoria (logs)"]
+  end
+  DB[("Banco relacional<br/>SQLite (padrão) / PostgreSQL<br/>via SQLAlchemy ORM")]
+  PG["Gateway de pagamento<br/>(sandbox: cartão tokenizado, PIX, webhook HMAC)"]
+  MAIL["Servidor SMTP<br/>(e-mails opcionais)"]
+  OSM["OpenStreetMap<br/>(mapas)"]
+  W --> UI
+  M --> UI
+  UI -- "HTTPS + JSON (Bearer JWT)" --> R
+  UI -. "mapas" .-> OSM
+  R --> SEG --> S
+  S --> IA
+  S --> AUD
+  S --> DB
+  IA --> DB
+  AG --> S
+  S <--> PG
+  S --> MAIL

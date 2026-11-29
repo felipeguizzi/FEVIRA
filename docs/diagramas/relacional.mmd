@@ -1,0 +1,271 @@
+erDiagram
+  planos {
+    integer id PK
+    varchar nome UK
+    varchar slug UK
+    integer nivel
+    text descricao
+    numeric preco_mensal
+    integer limite_consultas_mes
+    integer limite_exames_mes
+    boolean inclui_pronto_socorro
+    boolean inclui_internacao
+    boolean inclui_telemedicina
+    boolean destaque
+    boolean ativo
+    datetime criado_em
+  }
+  servicos {
+    integer id PK
+    varchar nome UK
+    varchar categoria
+  }
+  unidades {
+    integer id PK
+    varchar nome
+    varchar tipo
+    varchar cnpj UK
+    integer nivel_rede
+    text descricao
+    varchar endereco
+    varchar bairro
+    varchar cidade
+    varchar uf
+    varchar cep
+    float latitude
+    float longitude
+    varchar telefone
+    varchar email
+    integer hora_abertura
+    integer hora_fechamento
+    integer capacidade_por_horario
+    boolean pronto_socorro_24h
+    boolean ativo
+    datetime criado_em
+    datetime atualizado_em
+  }
+  empresas {
+    integer id PK
+    varchar razao_social
+    varchar nome_fantasia
+    varchar cnpj UK
+    varchar email
+    varchar telefone
+    integer plano_id FK
+    datetime criado_em
+  }
+  unidade_servico {
+    integer unidade_id PK,FK
+    integer servico_id PK,FK
+  }
+  usuarios {
+    integer id PK
+    varchar nome
+    varchar email UK
+    varchar senha_hash
+    varchar perfil
+    text cpf_criptografado
+    varchar cpf_hash UK
+    varchar telefone
+    date data_nascimento
+    varchar cidade
+    varchar uf
+    float latitude
+    float longitude
+    boolean ativo
+    boolean deve_trocar_senha
+    datetime consentimento_lgpd_em
+    integer empresa_id FK
+    integer unidade_id FK
+    datetime ultimo_login_em
+    datetime criado_em
+    datetime atualizado_em
+  }
+  agendamentos {
+    integer id PK
+    integer usuario_id FK
+    integer unidade_id FK
+    integer servico_id FK
+    datetime data_hora
+    varchar status
+    text observacoes
+    boolean lembrete_enviado
+    datetime criado_em
+    datetime cancelado_em
+    datetime concluido_em
+  }
+  assinaturas {
+    integer id PK
+    integer usuario_id FK
+    integer plano_id FK
+    integer empresa_id FK
+    varchar status
+    datetime inicio_em
+    datetime fim_periodo_em
+    integer proximo_plano_id FK
+    boolean cancelar_no_fim
+    datetime cancelada_em
+    datetime suspensa_em
+    datetime criado_em
+  }
+  carteirinhas {
+    integer id PK
+    integer usuario_id FK,UK
+    varchar numero UK
+    datetime emitida_em
+  }
+  faturas {
+    integer id PK
+    integer usuario_id FK
+    integer empresa_id FK
+    varchar tipo
+    varchar descricao
+    varchar competencia
+    numeric valor
+    date vencimento
+    varchar status
+    datetime paga_em
+    datetime criado_em
+  }
+  interacoes_assistente {
+    integer id PK
+    integer usuario_id FK
+    text pergunta
+    text resposta
+    varchar intencao
+    float confianca
+    datetime criado_em
+  }
+  logs_auditoria {
+    integer id PK
+    integer usuario_id FK
+    varchar acao
+    varchar entidade
+    integer entidade_id
+    text detalhes
+    varchar ip
+    datetime criado_em
+  }
+  metodos_pagamento {
+    integer id PK
+    integer usuario_id FK
+    varchar token_gateway UK
+    varchar bandeira
+    varchar final_cartao
+    varchar validade
+    boolean padrao
+    datetime criado_em
+  }
+  notificacoes {
+    integer id PK
+    integer usuario_id FK
+    varchar tipo
+    varchar titulo
+    text mensagem
+    varchar link
+    boolean lida
+    varchar chave UK
+    datetime criado_em
+  }
+  perfis_saude {
+    integer id PK
+    integer usuario_id FK,UK
+    varchar frequencia_uso
+    text condicoes_cronicas
+    text especialidades_interesse
+    numeric orcamento_mensal
+    boolean prefere_hospitais
+    datetime atualizado_em
+  }
+  tickets {
+    integer id PK
+    integer usuario_id FK
+    varchar assunto
+    varchar categoria
+    varchar status
+    datetime criado_em
+    datetime atualizado_em
+  }
+  avaliacoes {
+    integer id PK
+    integer usuario_id FK
+    integer unidade_id FK
+    integer agendamento_id FK,UK
+    integer nota
+    text comentario
+    datetime criado_em
+  }
+  itens_fatura {
+    integer id PK
+    integer fatura_id FK
+    integer assinatura_id FK
+    integer plano_id FK
+    varchar descricao
+    numeric valor
+  }
+  mensagens_ticket {
+    integer id PK
+    integer ticket_id FK
+    integer autor_id FK
+    text texto
+    datetime criado_em
+  }
+  pagamentos {
+    integer id PK
+    integer fatura_id FK
+    varchar metodo
+    numeric valor
+    varchar status
+    varchar transacao_id UK
+    varchar final_cartao
+    varchar bandeira
+    text pix_copia_cola
+    varchar motivo_recusa
+    boolean recorrente
+    datetime criado_em
+    datetime confirmado_em
+  }
+  utilizacoes {
+    integer id PK
+    integer usuario_id FK
+    integer unidade_id FK
+    integer agendamento_id FK,UK
+    varchar tipo
+    varchar descricao
+    datetime data
+    integer registrado_por_id FK
+  }
+  planos |o--o{ empresas : "plano_id"
+  servicos ||--o{ unidade_servico : "servico_id"
+  unidades ||--o{ unidade_servico : "unidade_id"
+  unidades |o--o{ usuarios : "unidade_id"
+  empresas |o--o{ usuarios : "empresa_id"
+  servicos ||--o{ agendamentos : "servico_id"
+  usuarios ||--o{ agendamentos : "usuario_id"
+  unidades ||--o{ agendamentos : "unidade_id"
+  empresas |o--o{ assinaturas : "empresa_id"
+  planos |o--o{ assinaturas : "proximo_plano_id"
+  usuarios ||--o{ assinaturas : "usuario_id"
+  planos ||--o{ assinaturas : "plano_id"
+  usuarios ||--o| carteirinhas : "usuario_id"
+  usuarios |o--o{ faturas : "usuario_id"
+  empresas |o--o{ faturas : "empresa_id"
+  usuarios ||--o{ interacoes_assistente : "usuario_id"
+  usuarios |o--o{ logs_auditoria : "usuario_id"
+  usuarios ||--o{ metodos_pagamento : "usuario_id"
+  usuarios ||--o{ notificacoes : "usuario_id"
+  usuarios ||--o| perfis_saude : "usuario_id"
+  usuarios ||--o{ tickets : "usuario_id"
+  usuarios ||--o{ avaliacoes : "usuario_id"
+  agendamentos ||--o| avaliacoes : "agendamento_id"
+  unidades ||--o{ avaliacoes : "unidade_id"
+  assinaturas ||--o{ itens_fatura : "assinatura_id"
+  planos ||--o{ itens_fatura : "plano_id"
+  faturas ||--o{ itens_fatura : "fatura_id"
+  tickets ||--o{ mensagens_ticket : "ticket_id"
+  usuarios ||--o{ mensagens_ticket : "autor_id"
+  faturas ||--o{ pagamentos : "fatura_id"
+  agendamentos |o--o| utilizacoes : "agendamento_id"
+  unidades ||--o{ utilizacoes : "unidade_id"
+  usuarios |o--o{ utilizacoes : "registrado_por_id"
+  usuarios ||--o{ utilizacoes : "usuario_id"

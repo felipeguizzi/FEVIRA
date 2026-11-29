@@ -1,0 +1,24 @@
+erDiagram
+  USUARIO ||--o| PERFIL_SAUDE : possui
+  EMPRESA ||--o{ USUARIO : "emprega (colaboradores e gestor)"
+  UNIDADE ||--o{ USUARIO : "tem atendentes (parceiros)"
+  USUARIO ||--o{ ASSINATURA : contrata
+  PLANO ||--o{ ASSINATURA : "é assinado em"
+  EMPRESA |o--o{ ASSINATURA : patrocina
+  ASSINATURA ||--o{ ITEM_FATURA : "é cobrada em"
+  FATURA ||--|{ ITEM_FATURA : contém
+  FATURA ||--o{ PAGAMENTO : recebe
+  USUARIO ||--o{ METODO_PAGAMENTO : salva
+  USUARIO ||--o| CARTEIRINHA : recebe
+  UNIDADE }o--o{ SERVICO : oferece
+  USUARIO ||--o{ AGENDAMENTO : marca
+  UNIDADE ||--o{ AGENDAMENTO : recebe
+  SERVICO ||--o{ AGENDAMENTO : "é agendado em"
+  AGENDAMENTO ||--o| UTILIZACAO : gera
+  UNIDADE ||--o{ UTILIZACAO : registra
+  AGENDAMENTO ||--o| AVALIACAO : "é avaliado em"
+  USUARIO ||--o{ NOTIFICACAO : recebe
+  USUARIO ||--o{ TICKET : abre
+  TICKET ||--|{ MENSAGEM_TICKET : contém
+  USUARIO ||--o{ INTERACAO_ASSISTENTE : conversa
+  USUARIO |o--o{ LOG_AUDITORIA : "é registrado em"

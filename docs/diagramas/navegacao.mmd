@@ -1,0 +1,31 @@
+flowchart TD
+  P["Página inicial"] --> L["Entrar"]
+  P --> C["Criar conta<br/>(pessoa ou empresa)"]
+  P --> RP["Rede credenciada (pública)"]
+  C --> PS["Perfil de saúde"] --> REC["Recomendações da IA"]
+  L --> INI{"Perfil?"}
+  INI -->|Beneficiário| DM["Início do beneficiário"]
+  INI -->|Empresa| DE["Painel da empresa"]
+  INI -->|Parceiro| DP["Painel da unidade"]
+  INI -->|Administrador| DA["Dashboard administrativo"]
+  DM --> PL["Meu plano"] --> PG["Pagamento<br/>cartão ou PIX"] --> CT["Carteirinha digital"]
+  DM --> RD["Rede credenciada<br/>filtros + mapa"] --> UN["Unidade"] --> AG["Agendar horário"] --> MA["Meus agendamentos"]
+  MA --> AV["Avaliar atendimento"]
+  MA --> CA["Cancelar (até 2h antes)"]
+  DM --> HI["Histórico de uso"]
+  DM --> FA["Faturas"] --> PG
+  DM --> AS["Assistente virtual"]
+  DM --> SU["Suporte"]
+  REC --> PL
+  DE --> CO["Colaboradores"] --> FC["Fatura corporativa"] --> PG
+  DE --> PE["Plano corporativo"]
+  DE --> RE["Relatórios"]
+  DP --> AGP["Agenda da unidade"]
+  DP --> CK["Check-in com carteirinha"]
+  DP --> AVP["Avaliações recebidas"]
+  DA --> CU["Unidades (CRUD)"]
+  DA --> CPL["Planos (CRUD)"]
+  DA --> US["Usuários"]
+  DA --> RE
+  DA --> LG["Logs de auditoria"]
+  DA --> CH["Chamados"]
