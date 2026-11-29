@@ -1,6 +1,6 @@
 # API e servidor
 fastapi==0.165.0
-uvicorn[standard]==0.54.0
+uvicorn==0.54.0
 python-multipart==0.0.32
 
 # Banco de dados (ORM)
