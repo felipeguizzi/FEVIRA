@@ -141,6 +141,19 @@ def _rel_utilizacao(db, ini, fim, empresa_id=None, unidade_id=None, status_=None
         consulta = consulta.join(Usuario, Usuario.id == Utilizacao.usuario_id).where(Usuario.empresa_id == empresa_id)
     if status_ and status_ in TipoUtilizacao.__members__:
         consulta = consulta.where(Utilizacao.tipo == status_)
+    if empresa_id:
+        # LGPD: a empresa vê apenas a quantidade de atendimentos por colaborador, nunca o tipo de
+        # serviço, a especialidade ou a unidade (dados de saúde sensíveis).
+        por_colaborador: dict[str, list] = {}
+        for u in db.scalars(consulta.order_by(Utilizacao.data.desc())):
+            registro = por_colaborador.setdefault(u.usuario.nome, [0, u.data])
+            registro[0] += 1
+        linhas = [{"colaborador": nome, "atendimentos": str(qtd), "ultimo": f"{ultimo:%d/%m/%Y}"}
+                  for nome, (qtd, ultimo) in sorted(por_colaborador.items(), key=lambda kv: -kv[1][0])]
+        total = sum(qtd for qtd, _ in por_colaborador.values())
+        return {"colunas": [("colaborador", "Colaborador"), ("atendimentos", "Atendimentos"),
+                            ("ultimo", "Último atendimento")], "linhas": linhas,
+                "resumo": [("Atendimentos", str(total)), ("Colaboradores que utilizaram", str(len(linhas)))]}
     linhas, por_tipo, por_unidade = [], {}, {}
     for u in db.scalars(consulta.order_by(Utilizacao.data.desc())):
         linhas.append({"data": f"{u.data:%d/%m/%Y %H:%M}", "beneficiario": u.usuario.nome, "unidade": u.unidade.nome,
@@ -243,7 +256,13 @@ def exportar_pdf(rel: dict) -> bytes:
     from reportlab.lib.pagesizes import A4, landscape
     from reportlab.lib.styles import getSampleStyleSheet
     from reportlab.lib.units import cm
-    from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+    from reportlab.platypus import (
+        Paragraph,
+        SimpleDocTemplate,
+        Spacer,
+        Table,
+        TableStyle,
+    )
 
     saida = io.BytesIO()
     doc = SimpleDocTemplate(saida, pagesize=landscape(A4), leftMargin=1.5 * cm, rightMargin=1.5 * cm,

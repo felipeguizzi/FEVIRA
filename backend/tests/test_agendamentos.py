@@ -1,7 +1,13 @@
 """Módulo 2 - Rede credenciada, agendamentos, histórico e avaliações (Sprint 05)."""
 from datetime import timedelta
 
-from conftest import cadastrar_membro, membro_com_plano, proximo_dia_util, servico_id, unidade
+from conftest import (
+    cadastrar_membro,
+    membro_com_plano,
+    proximo_dia_util,
+    servico_id,
+    unidade,
+)
 
 from app.core.utils import agora
 from app.db import SessionLocal

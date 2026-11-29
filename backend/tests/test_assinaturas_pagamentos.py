@@ -7,7 +7,11 @@ from app.core.security import criar_token
 from app.core.utils import agora
 from app.db import SessionLocal
 from app.models import Assinatura, StatusAssinatura
-from app.services.pagamentos import assinatura_webhook, gerar_pix_copia_cola, luhn_valido
+from app.services.pagamentos import (
+    assinatura_webhook,
+    gerar_pix_copia_cola,
+    luhn_valido,
+)
 
 CARTAO_OK = {"metodo": "CARTAO", "numero_cartao": "4111111111111111", "nome_titular": "Teste", "validade": "12/30",
              "cvv": "123"}

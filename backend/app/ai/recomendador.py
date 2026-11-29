@@ -27,7 +27,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from ..core.utils import agora, distancia_km, idade_em
+from ..core.utils import agora, brl, distancia_km, idade_em
 from ..models import (
     Agendamento,
     Avaliacao,
@@ -195,13 +195,13 @@ def recomendar_planos(db: Session, usuario: Usuario) -> dict:
             else:
                 excesso = (preco - uso["orcamento"]) / uso["orcamento"]
                 custo_score = max(0.0, 0.5 - excesso)
-                motivos.append(f"Acima do seu orçamento em R$ {preco - uso['orcamento']:.2f}.")
+                motivos.append(f"Acima do seu orçamento em {brl(preco - uso['orcamento'])}.")
         else:
             custo_score = max(0.0, 1.0 - preco / 500)
 
         economia = round(custo_avulso - preco, 2)
         if economia > 0:
-            motivos.append(f"Economia estimada de R$ {economia:.2f}/mês em relação ao atendimento particular.")
+            motivos.append(f"Economia estimada de {brl(economia)}/mês em relação ao atendimento particular.")
 
         pontuacao = 100 * (0.32 * c_cons + 0.23 * c_exam + 0.15 * fracao_rede + 0.15 * max(extra, 0)
                            + 0.15 * custo_score)

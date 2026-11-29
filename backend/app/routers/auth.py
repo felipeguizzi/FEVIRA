@@ -11,7 +11,13 @@ from sqlalchemy.orm import Session
 
 from .. import schemas
 from ..core.config import settings
-from ..core.security import criar_token, criptografar, hash_busca, hash_senha, verificar_senha
+from ..core.security import (
+    criar_token,
+    criptografar,
+    hash_busca,
+    hash_senha,
+    verificar_senha,
+)
 from ..core.utils import agora
 from ..db import get_db
 from ..deps import ip_cliente, usuario_atual

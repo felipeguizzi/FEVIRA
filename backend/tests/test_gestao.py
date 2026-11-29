@@ -66,6 +66,9 @@ def test_relatorios_respeitam_perfil(client, empresa, parceiro):
     rel = client.get("/api/relatorios/utilizacao", params={"inicio": "2026-01-01"}, headers=parceiro).json()
     assert all(linha["unidade"] == "Hospital Aurora Paulista" for linha in rel["linhas"])
     assert client.get("/api/relatorios/inadimplencia", headers=empresa).status_code == 403
+    # LGPD: a empresa recebe apenas a contagem por colaborador, sem serviço/unidade
+    rel_empresa = client.get("/api/relatorios/utilizacao", params={"inicio": "2026-01-01"}, headers=empresa).json()
+    assert [c["chave"] for c in rel_empresa["colunas"]] == ["colaborador", "atendimentos", "ultimo"]
     assert client.get("/api/relatorios/inexistente", headers=empresa).status_code == 404
 
 

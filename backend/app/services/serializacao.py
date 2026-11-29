@@ -4,10 +4,10 @@ from __future__ import annotations
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from .. import schemas
 from ..core.security import descriptografar
 from ..core.utils import mascarar_cpf
 from ..models import Agendamento, Avaliacao, Plano, StatusAgendamento, Unidade, Usuario
-from .. import schemas
 from .agenda import pode_cancelar
 
 

@@ -1,8 +1,17 @@
 """Plano corporativo (UC09) e rotinas automáticas: renovação, inadimplência e lembretes (RN05/RN06/RF11)."""
 from datetime import timedelta
 
-from conftest import login, membro_com_plano, novo_cnpj, novo_cpf, novo_email, plano_id, proximo_dia_util, \
-    servico_id, unidade
+from conftest import (
+    login,
+    membro_com_plano,
+    novo_cnpj,
+    novo_cpf,
+    novo_email,
+    plano_id,
+    proximo_dia_util,
+    servico_id,
+    unidade,
+)
 
 from app.core.utils import agora, hoje
 from app.db import SessionLocal

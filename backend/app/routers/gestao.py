@@ -10,6 +10,11 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from .. import schemas
+from ..ai.recomendador import (
+    PRECO_CONSULTA_AVULSA,
+    PRECO_EXAME_AVULSO,
+    PRECO_PRONTO_SOCORRO_AVULSO,
+)
 from ..core.utils import adicionar_meses, agora
 from ..db import get_db
 from ..deps import apenas_admin, ip_cliente, usuario_atual
@@ -34,7 +39,6 @@ from ..models import (
     Usuario,
     Utilizacao,
 )
-from ..ai.recomendador import PRECO_CONSULTA_AVULSA, PRECO_EXAME_AVULSO, PRECO_PRONTO_SOCORRO_AVULSO
 from ..services import auditoria, relatorios, rotinas
 from ..services.assinaturas import assinatura_vigente, cotas_do_mes, desconto_volume
 from ..services.serializacao import agendamento_saida

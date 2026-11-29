@@ -8,7 +8,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from ..core.config import settings
-from ..core.utils import adicionar_meses, agora, competencia, dinheiro, hoje
+from ..core.utils import adicionar_meses, agora, brl, competencia, dinheiro, hoje
 from ..models import (
     Agendamento,
     Assinatura,
@@ -170,7 +170,7 @@ def contratar(db: Session, usuario: Usuario, plano: Plano) -> tuple[Assinatura, 
     )
     notificar(
         db, usuario, TipoNotificacao.FATURA, "Fatura gerada",
-        f"Sua adesão ao plano {plano.nome} foi registrada. Pague a fatura de R$ {plano.preco_mensal:.2f} "
+        f"Sua adesão ao plano {plano.nome} foi registrada. Pague a fatura de {brl(plano.preco_mensal)} "
         f"para ativar sua carteirinha.", link=f"/app/pagamento/{fatura.id}",
     )
     return assinatura, fatura
@@ -220,7 +220,7 @@ def alterar_plano(db: Session, usuario: Usuario, novo: Plano) -> dict:
             usuario=usuario,
         )
         return {"tipo": "UPGRADE", "valor": valor, "fatura_id": fatura.id,
-                "mensagem": f"Pague a diferença proporcional de R$ {valor:.2f} para liberar o plano {novo.nome} agora."}
+                "mensagem": f"Pague a diferença proporcional de {brl(valor)} para liberar o plano {novo.nome} agora."}
 
     # downgrade
     cancelar_faturas_pendentes(db, assinatura, TipoFatura.UPGRADE)

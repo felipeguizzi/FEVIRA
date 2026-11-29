@@ -114,3 +114,9 @@ def adicionar_meses(data: datetime, meses: int) -> datetime:
 
 def dinheiro(valor: float) -> float:
     return round(float(valor) + 1e-9, 2)
+
+
+def brl(valor: float) -> str:
+    """Formata em reais no padrão brasileiro: R$ 1.234,56."""
+    texto = f"{float(valor):,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    return f"R$ {texto}"

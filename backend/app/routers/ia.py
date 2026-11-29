@@ -12,7 +12,11 @@ from ..db import get_db
 from ..deps import apenas_membro, ip_cliente
 from ..models import InteracaoAssistente, Usuario
 from ..services import auditoria
-from ..services.serializacao import estatisticas_avaliacao, planos_por_nivel, unidade_saida
+from ..services.serializacao import (
+    estatisticas_avaliacao,
+    planos_por_nivel,
+    unidade_saida,
+)
 from .planos import _saida as plano_saida
 
 router = APIRouter(prefix="/api/ia", tags=["Inteligência Artificial"])

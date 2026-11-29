@@ -14,7 +14,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..core.config import settings
-from ..core.utils import adicionar_meses, agora, hoje
+from ..core.utils import adicionar_meses, agora, brl, hoje
 from ..db import SessionLocal
 from ..models import (
     Agendamento,
@@ -67,10 +67,10 @@ def renovar_assinaturas(db: Session) -> dict:
         if cobrar_recorrente(db, fatura, a.usuario):
             cobradas += 1
             notificar(db, a.usuario, TipoNotificacao.FATURA, "Renovação paga",
-                      f"A mensalidade de R$ {fatura.valor:.2f} foi cobrada no seu cartão salvo.", link="/app/faturas")
+                      f"A mensalidade de {brl(fatura.valor)} foi cobrada no seu cartão salvo.", link="/app/faturas")
         else:
             notificar(db, a.usuario, TipoNotificacao.FATURA, "Nova fatura disponível",
-                      f"Sua mensalidade de R$ {fatura.valor:.2f} vence em {fatura.vencimento:%d/%m/%Y}.",
+                      f"Sua mensalidade de {brl(fatura.valor)} vence em {fatura.vencimento:%d/%m/%Y}.",
                       link=f"/app/pagamento/{fatura.id}")
 
     for empresa_id, assinaturas in por_empresa.items():
@@ -79,7 +79,7 @@ def renovar_assinaturas(db: Session) -> dict:
         fatura = gerar_fatura_corporativa(db, empresa, assinaturas, "Mensalidade corporativa", responsavel)
         if responsavel:
             notificar(db, responsavel, TipoNotificacao.FATURA, "Fatura corporativa disponível",
-                      f"Fatura de R$ {fatura.valor:.2f} referente a {len(assinaturas)} colaborador(es).",
+                      f"Fatura de {brl(fatura.valor)} referente a {len(assinaturas)} colaborador(es).",
                       link=f"/app/pagamento/{fatura.id}")
     return {"renovadas": renovadas, "canceladas": canceladas, "cobradas_automaticamente": cobradas}
 
@@ -93,7 +93,7 @@ def processar_inadimplencia(db: Session) -> dict:
         vencidas += 1
         if f.usuario:
             notificar(db, f.usuario, TipoNotificacao.FATURA, "Fatura vencida",
-                      f"A fatura de R$ {f.valor:.2f} venceu em {f.vencimento:%d/%m/%Y}. Evite a suspensão do plano.",
+                      f"A fatura de {brl(f.valor)} venceu em {f.vencimento:%d/%m/%Y}. Evite a suspensão do plano.",
                       link=f"/app/pagamento/{f.id}", chave=f"fatura-vencida-{f.id}")
     limite = data_hoje - timedelta(days=settings.suspension_grace_days)
     for f in db.scalars(select(Fatura).where(Fatura.status == StatusFatura.VENCIDA, Fatura.vencimento < limite)):
@@ -130,7 +130,7 @@ def avisar_faturas_a_vencer(db: Session) -> int:
     total = 0
     for f in db.scalars(select(Fatura).where(Fatura.status == StatusFatura.PENDENTE, Fatura.vencimento == amanha)):
         if f.usuario and notificar(db, f.usuario, TipoNotificacao.FATURA, "Fatura vence amanhã",
-                                   f"A fatura de R$ {f.valor:.2f} ({f.descricao}) vence amanhã.",
+                                   f"A fatura de {brl(f.valor)} ({f.descricao}) vence amanhã.",
                                    link=f"/app/pagamento/{f.id}", chave=f"fatura-a-vencer-{f.id}"):
             total += 1
     return total

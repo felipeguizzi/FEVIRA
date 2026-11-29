@@ -27,7 +27,12 @@ from ..services import auditoria
 from ..services.agenda import horarios_disponiveis
 from ..services.assinaturas import assinatura_vigente
 from ..services.notificacoes import notificar
-from ..services.serializacao import avaliacao_saida, estatisticas_avaliacao, planos_por_nivel, unidade_saida
+from ..services.serializacao import (
+    avaliacao_saida,
+    estatisticas_avaliacao,
+    planos_por_nivel,
+    unidade_saida,
+)
 
 router = APIRouter(tags=["Rede credenciada"])
 

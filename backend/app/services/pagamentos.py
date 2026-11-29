@@ -21,7 +21,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..core.security import assinar
-from ..core.utils import agora, somente_digitos
+from ..core.utils import agora, brl, somente_digitos
 from ..models import (
     Fatura,
     MetodoPagamento,
@@ -193,7 +193,7 @@ def pagar_com_cartao(
                                    final_cartao=dados["final"], validade=dados["validade"], padrao=True))
         aplicar_fatura_paga(db, fatura)
         notificar(db, pagador, TipoNotificacao.FATURA, "Pagamento aprovado",
-                  f"Recebemos o pagamento de R$ {fatura.valor:.2f} ({fatura.descricao}).", link="/app/faturas")
+                  f"Recebemos o pagamento de {brl(fatura.valor)} ({fatura.descricao}).", link="/app/faturas")
     db.flush()
     return pagamento
 
@@ -225,7 +225,7 @@ def confirmar_transacao(db: Session, transacao_id: str, aprovado: bool) -> Pagam
         aplicar_fatura_paga(db, fatura)
         if fatura.usuario:
             notificar(db, fatura.usuario, TipoNotificacao.FATURA, "PIX confirmado",
-                      f"Recebemos o PIX de R$ {fatura.valor:.2f} ({fatura.descricao}).", link="/app/faturas")
+                      f"Recebemos o PIX de {brl(fatura.valor)} ({fatura.descricao}).", link="/app/faturas")
     else:
         pagamento.status = StatusPagamento.RECUSADO
         pagamento.motivo_recusa = "PIX não confirmado" if not aprovado else "Fatura não está mais em aberto"

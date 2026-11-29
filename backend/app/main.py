@@ -5,10 +5,12 @@ import logging
 import os
 import time
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.openapi.docs import get_swagger_ui_html
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import select, text
@@ -81,10 +83,25 @@ app = FastAPI(
     description=DESCRICAO,
     openapi_tags=TAGS,
     lifespan=lifespan,
-    docs_url="/api/docs",
-    redoc_url="/api/redoc",
+    docs_url=None,  # servida abaixo com arquivos locais (funciona sem internet na apresentação)
+    redoc_url=None,
     openapi_url="/api/openapi.json",
 )
+
+_STATIC = Path(__file__).resolve().parent / "static"
+app.mount("/api/static", StaticFiles(directory=_STATIC), name="static")
+
+
+@app.get("/api/docs", include_in_schema=False)
+def documentacao_api():
+    return get_swagger_ui_html(
+        openapi_url=app.openapi_url,
+        title="Fevira API - Documentação",
+        swagger_js_url="/api/static/swagger/swagger-ui-bundle.js",
+        swagger_css_url="/api/static/swagger/swagger-ui.css",
+        swagger_favicon_url="/api/static/swagger/favicon-32x32.png",
+        swagger_ui_parameters={"docExpansion": "none", "persistAuthorization": True, "defaultModelsExpandDepth": 0},
+    )
 
 app.add_middleware(
     CORSMiddleware,

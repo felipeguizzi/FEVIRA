@@ -3,9 +3,23 @@ from __future__ import annotations
 
 from datetime import date, datetime
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    EmailStr,
+    Field,
+    field_validator,
+    model_validator,
+)
 
-from .core.utils import cnpj_valido, cpf_valido, hoje, idade_em, senha_forte, somente_digitos
+from .core.utils import (
+    cnpj_valido,
+    cpf_valido,
+    hoje,
+    idade_em,
+    senha_forte,
+    somente_digitos,
+)
 from .models import (
     CategoriaServico,
     FrequenciaUso,

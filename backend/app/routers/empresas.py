@@ -6,8 +6,14 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from .. import schemas
-from ..core.security import criptografar, descriptografar, gerar_senha_temporaria, hash_busca, hash_senha
-from ..core.utils import agora, mascarar_cpf
+from ..core.security import (
+    criptografar,
+    descriptografar,
+    gerar_senha_temporaria,
+    hash_busca,
+    hash_senha,
+)
+from ..core.utils import agora, brl, mascarar_cpf
 from ..db import get_db
 from ..deps import apenas_admin, apenas_empresa, ip_cliente
 from ..models import (
@@ -198,7 +204,7 @@ def gerar_fatura_adesao(request: Request, usuario: Usuario = Depends(apenas_empr
                         detalhes={"colaboradores": len(novas), "valor": fatura.valor}, ip=ip_cliente(request))
     db.commit()
     return {"fatura_id": fatura.id, "valor": fatura.valor, "colaboradores": len(novas),
-            "mensagem": f"Fatura de R$ {fatura.valor:.2f} gerada para {len(novas)} colaborador(es)."}
+            "mensagem": f"Fatura de {brl(fatura.valor)} gerada para {len(novas)} colaborador(es)."}
 
 
 @router.get("/api/admin/empresas", response_model=list[schemas.EmpresaSaida], summary="Empresas clientes (admin)")
