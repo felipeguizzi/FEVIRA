@@ -1,0 +1,31 @@
+# API e servidor
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+python-multipart==0.0.32
+
+# Banco de dados (ORM)
+SQLAlchemy==2.1.9
+
+# Validação de dados
+pydantic==2.13.5
+email-validator==2.4.0
+
+# Segurança (hash de senhas, tokens JWT e criptografia de dados sensíveis - LGPD)
+bcrypt==5.0.0
+PyJWT==2.15.0
+cryptography==50.0.1
+
+# Componente de Inteligência Artificial
+scikit-learn==1.9.1
+numpy==2.5.3
+
+# Exportação de relatórios (PDF e XLSX)
+reportlab==5.0.1
+openpyxl==3.1.5
+
+# Fuso horário (necessário no Windows)
+tzdata==2026.6
+
+# Testes automatizados
+pytest==9.1.1
+httpx==0.29.0
