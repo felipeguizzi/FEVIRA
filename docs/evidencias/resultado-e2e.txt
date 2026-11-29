@@ -1,0 +1,32 @@
+OK    | Página inicial exibe planos | 1.9s
+OK    | Rota protegida redireciona para login | 1.4s
+OK    | Login inválido mostra mensagem | 0.9s
+OK    | Cadastro valida campos (CPF, e-mail, senha, LGPD) | 1.6s
+OK    | Cadastro de beneficiário com sucesso | 1.2s
+OK    | Perfil de saúde e recomendação da IA | 1.9s
+OK    | Contratar plano, cartão recusado e aprovado, carteirinha emitida | 2.6s
+OK    | Buscar na rede e agendar consulta | 3.9s
+OK    | Cancelar agendamento com confirmação | 0.1s
+OK    | Assistente virtual responde com dados do usuário | 1.7s
+OK    | Beneficiário não acessa área administrativa | 1.4s
+OK    | Navegação pelo menu do beneficiário | 0.3s
+OK    | Dashboard do beneficiário | 2.5s
+OK    | Histórico e faturas | 2.8s
+OK    | Recomendações de unidades (IA) | 1.6s
+OK    | Carteirinha com QR Code | 1.4s
+OK    | Dashboard da unidade | 2.3s
+OK    | Check-in com carteirinha (consulta agendada hoje) | 1.6s
+OK    | Agenda e avaliações da unidade | 2.8s
+OK    | Dashboard da empresa | 2.3s
+OK    | Cadastrar colaborador, gerar fatura corporativa e pagar via PIX | 3.7s
+OK    | Dashboard administrativo | 2.8s
+OK    | CRUD de unidade (criar, validar, editar, excluir) | 2.9s
+OK    | Relatórios com filtros e exportação PDF/XLSX | 4.0s
+OK    | Logs de auditoria | 1.4s
+OK    | Gestão de planos e usuários | 2.8s
+OK    | Chamados de suporte | 1.4s
+OK    | Documentação da API (Swagger) | 1.9s
+OK    | Layout mobile com barra de navegação | 2.3s
+OK    | Carteirinha no celular | 0.8s
+
+30/30 aprovados; erros de JavaScript: 0
