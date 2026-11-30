@@ -188,14 +188,14 @@ def atualizar_usuario(usuario_id: int, dados: schemas.AdminAtualizarUsuario, req
                             "Você não pode desativar ou remover o perfil de administrador da sua própria conta.")
     alteracoes = dados.model_dump(exclude_unset=True)
     novo_perfil = alteracoes.get("perfil", usuario.perfil)
-    if "perfil" in alteracoes and novo_perfil != usuario.perfil:
-        if Perfil.MEMBRO in (novo_perfil, usuario.perfil) or Perfil.EMPRESA in (novo_perfil, usuario.perfil):
-            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT,
-                                "Só é possível alternar entre os perfis ADMIN e PARCEIRO.")
+    perfis_envolvidos = (novo_perfil, usuario.perfil)
+    if ("perfil" in alteracoes and novo_perfil != usuario.perfil
+            and (Perfil.MEMBRO in perfis_envolvidos or Perfil.EMPRESA in perfis_envolvidos)):
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT,
+                            "Só é possível alternar entre os perfis ADMIN e PARCEIRO.")
     unidade_id = alteracoes.get("unidade_id", usuario.unidade_id)
-    if novo_perfil == Perfil.PARCEIRO:
-        if not unidade_id or db.get(Unidade, unidade_id) is None:
-            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Informe uma unidade válida para o parceiro.")
+    if novo_perfil == Perfil.PARCEIRO and (not unidade_id or db.get(Unidade, unidade_id) is None):
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Informe uma unidade válida para o parceiro.")
     for campo, valor in alteracoes.items():
         setattr(usuario, campo, valor)
     if novo_perfil != Perfil.PARCEIRO:

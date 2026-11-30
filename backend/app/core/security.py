@@ -5,7 +5,7 @@ import base64
 import hashlib
 import hmac
 import secrets
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import bcrypt
@@ -40,7 +40,7 @@ def gerar_senha_temporaria() -> str:
 
 # ---------------------------------------------------------------- JWT
 def criar_token(sub: str | int, tipo: str = "access", minutos: int | None = None, **extra: Any) -> str:
-    agora = datetime.now(timezone.utc)
+    agora = datetime.now(UTC)
     payload = {
         "sub": str(sub),
         "tipo": tipo,

@@ -1,0 +1,14 @@
+# Configuração da análise estática (ruff) do backend do Fevira.
+target-version = "py312"
+line-length = 110
+
+[lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "RUF"]
+ignore = [
+    "E501",   # linhas longas: mensagens ao usuário e consultas ficam mais legíveis inteiras
+    "B008",   # Depends()/Query() em parâmetros padrão é o padrão recomendado pelo FastAPI
+    "RUF001", # caracteres ambíguos: textos em português usam travessão e aspas tipográficas
+    "RUF002",
+    "RUF003",
+    "UP042",  # enums herdam de (str, Enum) por compatibilidade com o mapeamento do SQLAlchemy
+]

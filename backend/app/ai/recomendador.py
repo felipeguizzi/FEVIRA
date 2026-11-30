@@ -284,9 +284,9 @@ def recomendar_unidades(db: Session, usuario: Usuario, latitude: float | None = 
             colaborativo = colaborativo / colaborativo.max()
 
     # ---- qualidade (média bayesiana)
-    stats = dict((uid, (float(m), int(n))) for uid, m, n in db.execute(
+    stats = {uid: (float(m), int(n)) for uid, m, n in db.execute(
         select(Avaliacao.unidade_id, func.avg(Avaliacao.nota), func.count(Avaliacao.id))
-        .group_by(Avaliacao.unidade_id)))
+        .group_by(Avaliacao.unidade_id))}
     media_global = (sum(m * n for m, n in stats.values()) / sum(n for _, n in stats.values())) if stats else 4.0
     peso_previo = 5
     qualidade = np.array([

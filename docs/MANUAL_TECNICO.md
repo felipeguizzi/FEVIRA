@@ -220,6 +220,8 @@ Swagger (`/api/docs`).
   Execute com `python -m pytest` na pasta `backend`. Eles usam um banco temporário próprio.
 - `e2e/test_navegacao.py` (Playwright): 30 testes de navegação ponta a ponta com os quatro perfis, inclusive no
   layout mobile. Também geram as capturas de tela de `docs/evidencias`.
+- Análise estática: `python -m ruff check .` na pasta `backend` (regras em `backend/ruff.toml`; instale com
+  `pip install ruff`). O frontend é verificado pelo TypeScript estrito durante `npm run build`.
 
 Detalhes e resultados: [TESTES.md](TESTES.md).
 

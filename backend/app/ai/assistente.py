@@ -287,7 +287,7 @@ def _unidades(db, usuario, mensagem, especialidade):
 
 def _recomendacao(db, usuario, mensagem, *_):
     texto_norm = normalizar(mensagem)
-    a, plano = _assinatura_texto(db, usuario)
+    _a, plano = _assinatura_texto(db, usuario)
     if any(p in texto_norm for p in ("clinica", "unidade", "hospital", "laboratorio")) and plano:
         rec = recomendar_unidades(db, usuario, limite=3)
         if rec["itens"]:
@@ -354,7 +354,7 @@ def _fatura(db, usuario, *_):
 
 
 def _pronto_socorro(db, usuario, *_):
-    a, plano = _assinatura_texto(db, usuario)
+    _a, plano = _assinatura_texto(db, usuario)
     if plano and plano.inclui_pronto_socorro:
         texto = (f"Sim! O seu plano {plano.nome} inclui pronto-socorro nos hospitais da rede com atendimento 24h. "
                  "Basta apresentar a carteirinha na recepção.")

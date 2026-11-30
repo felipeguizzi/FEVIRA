@@ -109,7 +109,7 @@ def test_contratar_novamente_e_trocar_pendente(client):
 
 
 def test_upgrade_proporcional(client):
-    headers, usuario = membro_com_plano(client, "basico")
+    headers, _usuario = membro_com_plano(client, "basico")
     r = client.post("/api/assinaturas/alterar", json={"plano_id": plano_id(client, "premium")}, headers=headers)
     assert r.status_code == 200, r.text
     corpo = r.json()

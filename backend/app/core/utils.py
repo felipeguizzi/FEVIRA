@@ -43,7 +43,7 @@ def cnpj_valido(cnpj: str) -> bool:
     if len(numeros) != 14 or numeros == numeros[0] * 14:
         return False
     pesos1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
-    pesos2 = [6] + pesos1
+    pesos2 = [6, *pesos1]
     for pesos, pos in ((pesos1, 12), (pesos2, 13)):
         soma = sum(int(numeros[i]) * pesos[i] for i in range(len(pesos)))
         resto = soma % 11

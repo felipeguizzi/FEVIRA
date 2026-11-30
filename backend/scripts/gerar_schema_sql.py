@@ -10,11 +10,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from sqlalchemy.dialects import postgresql, sqlite  # noqa: E402
-from sqlalchemy.schema import CreateIndex, CreateTable  # noqa: E402
+from sqlalchemy.dialects import postgresql, sqlite
+from sqlalchemy.schema import CreateIndex, CreateTable
 
-from app import models  # noqa: E402,F401
-from app.db import Base  # noqa: E402
+from app import models  # noqa: F401
+from app.db import Base
 
 DESTINO = Path(__file__).resolve().parents[2] / "docs" / "banco"
 

@@ -25,9 +25,9 @@ def usuario_atual(
     try:
         payload = decodificar_token(credenciais.credentials)
     except jwt.ExpiredSignatureError:
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Sua sessão expirou. Faça login novamente.")
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Sua sessão expirou. Faça login novamente.") from None
     except jwt.PyJWTError:
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Sessão inválida. Faça login novamente.")
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Sessão inválida. Faça login novamente.") from None
     usuario = db.get(Usuario, int(payload["sub"]))
     if usuario is None or not usuario.ativo:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Usuário inativo ou inexistente.")

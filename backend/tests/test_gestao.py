@@ -73,7 +73,7 @@ def test_relatorios_respeitam_perfil(client, empresa, parceiro):
 
 
 def test_logs_de_auditoria(client, admin):
-    membro, _ = cadastrar_membro(client)
+    _membro, _ = cadastrar_membro(client)
     logs = client.get("/api/admin/logs", params={"acao": "CADASTRO_USUARIO"}, headers=admin).json()
     assert logs["total"] >= 1 and logs["itens"][0]["acao"] == "CADASTRO_USUARIO"
     assert "LOGIN" in client.get("/api/admin/logs/acoes", headers=admin).json()

@@ -68,18 +68,18 @@ EXAMES = ["Exames laboratoriais", "Raio-X", "Ultrassonografia", "Eletrocardiogra
           "Tomografia", "Ressonância Magnética", "Mamografia", "Endoscopia"]
 
 PLANOS = [
-    dict(nome="Básico", slug="basico", nivel=1, preco_mensal=89.90, limite_consultas_mes=3, limite_exames_mes=2,
-         inclui_pronto_socorro=False, inclui_internacao=False, inclui_telemedicina=True, destaque=False,
-         descricao="Acesso às clínicas e laboratórios essenciais da rede, ideal para consultas de rotina e "
-                   "check-ups. Sem carência e sem fidelidade."),
-    dict(nome="Intermediário", slug="intermediario", nivel=2, preco_mensal=189.90, limite_consultas_mes=6,
-         limite_exames_mes=6, inclui_pronto_socorro=True, inclui_internacao=False, inclui_telemedicina=True,
-         destaque=True, descricao="Inclui hospitais da rede padrão e pronto-socorro 24h, com mais consultas e "
-                                  "exames por mês. O melhor custo-benefício para quem usa com frequência."),
-    dict(nome="Premium", slug="premium", nivel=3, preco_mensal=349.90, limite_consultas_mes=None,
-         limite_exames_mes=15, inclui_pronto_socorro=True, inclui_internacao=True, inclui_telemedicina=True,
-         destaque=False, descricao="Toda a rede credenciada, incluindo hospitais e centros de diagnóstico "
-                                   "premium, consultas ilimitadas, pronto-socorro e cobertura de internação."),
+    {"nome": "Básico", "slug": "basico", "nivel": 1, "preco_mensal": 89.90, "limite_consultas_mes": 3, "limite_exames_mes": 2,
+         "inclui_pronto_socorro": False, "inclui_internacao": False, "inclui_telemedicina": True, "destaque": False,
+         "descricao": "Acesso às clínicas e laboratórios essenciais da rede, ideal para consultas de rotina e "
+                   "check-ups. Sem carência e sem fidelidade."},
+    {"nome": "Intermediário", "slug": "intermediario", "nivel": 2, "preco_mensal": 189.90, "limite_consultas_mes": 6,
+         "limite_exames_mes": 6, "inclui_pronto_socorro": True, "inclui_internacao": False, "inclui_telemedicina": True,
+         "destaque": True, "descricao": "Inclui hospitais da rede padrão e pronto-socorro 24h, com mais consultas e "
+                                  "exames por mês. O melhor custo-benefício para quem usa com frequência."},
+    {"nome": "Premium", "slug": "premium", "nivel": 3, "preco_mensal": 349.90, "limite_consultas_mes": None,
+         "limite_exames_mes": 15, "inclui_pronto_socorro": True, "inclui_internacao": True, "inclui_telemedicina": True,
+         "destaque": False, "descricao": "Toda a rede credenciada, incluindo hospitais e centros de diagnóstico "
+                                   "premium, consultas ilimitadas, pronto-socorro e cobertura de internação."},
 ]
 
 # nome, tipo, nível, bairro, latitude, longitude, endereço, cep, abre, fecha, PS 24h, serviços, descrição
@@ -195,15 +195,15 @@ def _dv(numeros: list[int], pesos: list[int]) -> int:
 def gerar_cpf(rng: random.Random) -> str:
     base = [rng.randint(0, 9) for _ in range(9)]
     d1 = (sum(n * p for n, p in zip(base, range(10, 1, -1), strict=False)) * 10) % 11 % 10
-    d2 = (sum(n * p for n, p in zip(base + [d1], range(11, 1, -1), strict=False)) * 10) % 11 % 10
-    return "".join(map(str, base + [d1, d2]))
+    d2 = (sum(n * p for n, p in zip([*base, d1], range(11, 1, -1), strict=False)) * 10) % 11 % 10
+    return "".join(map(str, [*base, d1, d2]))
 
 
 def gerar_cnpj(rng: random.Random) -> str:
     base = [rng.randint(0, 9) for _ in range(8)] + [0, 0, 0, 1]
     d1 = _dv(base, [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2])
-    d2 = _dv(base + [d1], [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2])
-    return "".join(map(str, base + [d1, d2]))
+    d2 = _dv([*base, d1], [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2])
+    return "".join(map(str, [*base, d1, d2]))
 
 
 class _Seeder:

@@ -144,7 +144,7 @@ def test_inadimplencia_suspende_e_pagamento_reativa(client, parceiro):
 
 
 def test_lembrete_24h(client):
-    headers, usuario = membro_com_plano(client, "intermediario")
+    headers, _usuario = membro_com_plano(client, "intermediario")
     un = unidade(client, "CardioCare")
     ag = client.post("/api/agendamentos", headers=headers, json={
         "unidade_id": un["id"], "servico_id": servico_id(un, "Cardiologia"),

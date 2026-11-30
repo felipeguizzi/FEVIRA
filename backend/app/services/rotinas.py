@@ -156,7 +156,7 @@ def _loop() -> None:
         db = SessionLocal()
         try:
             executar_todas(db)
-        except Exception:  # noqa: BLE001 - a rotina nunca deve derrubar o servidor
+        except Exception:
             logger.exception("Falha ao executar rotinas automáticas")
             db.rollback()
         finally:

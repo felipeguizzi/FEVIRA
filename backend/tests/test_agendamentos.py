@@ -123,7 +123,7 @@ def test_cancelamento_prazo_de_2h(client):
 
 
 def test_fluxo_parceiro_concluir_e_avaliar(client, parceiro):
-    headers, usuario = membro_com_plano(client, "premium")
+    headers, _usuario = membro_com_plano(client, "premium")
     hospital = unidade(client, "Aurora")
     ag = _agendar(client, headers, hospital, "Cardiologia", proximo_dia_util(2, 10)).json()
     # não pode avaliar antes do atendimento
