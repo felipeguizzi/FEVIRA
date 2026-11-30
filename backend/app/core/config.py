@@ -63,7 +63,8 @@ class Settings:
         default_factory=lambda: tuple(
             o.strip()
             for o in os.getenv(
-                "CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
+                # 5173: Vite em desenvolvimento; http(s)://localhost: aplicativo Android (Capacitor)
+                "CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173,http://localhost,https://localhost"
             ).split(",")
             if o.strip()
         )

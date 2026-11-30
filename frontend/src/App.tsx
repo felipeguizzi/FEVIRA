@@ -29,6 +29,8 @@ import Cadastro from "./pages/publico/Cadastro";
 import Entrar from "./pages/publico/Entrar";
 import PaginaInicial from "./pages/publico/Inicio";
 import Privacidade from "./pages/publico/Privacidade";
+import Servidor from "./pages/publico/Servidor";
+import { precisaConfigurarServidor } from "./plataforma";
 
 /** Exige login; redireciona para /login guardando o destino. */
 function Protegida({ children }: { children: ReactElement }) {
@@ -66,6 +68,9 @@ const NaoEncontrada = () => (
 );
 
 export default function App() {
+  const local = useLocation();
+  // Aplicativo Android: antes de tudo, é preciso informar o endereço do servidor.
+  if (precisaConfigurarServidor() && local.pathname !== "/servidor") return <Navigate to="/servidor" replace />;
   const M: Perfil[] = ["MEMBRO"];
   const E: Perfil[] = ["EMPRESA"];
   const P: Perfil[] = ["PARCEIRO"];
@@ -76,6 +81,7 @@ export default function App() {
       <Route path="/login" element={<Entrar />} />
       <Route path="/cadastro" element={<Cadastro />} />
       <Route path="/privacidade" element={<Privacidade />} />
+      <Route path="/servidor" element={<Servidor />} />
       <Route path="/rede" element={<Rede publico />} />
       <Route path="/rede/:id" element={<UnidadeDetalhe publico />} />
 

@@ -1,0 +1,83 @@
+# Gera o aplicativo Android (APK) do Fevira a cada alteração do frontend.
+# O APK fica disponível no branch "apk" do repositório (arquivo Fevira.apk) e como artefato da execução.
+name: APK Android
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk-android
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Preparar o Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Preparar o Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Compilar a interface e copiar para o projeto Android
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+          npx cap sync android
+
+      - name: Compilar o APK
+        working-directory: frontend/android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/Fevira.apk"
+
+      - name: Guardar o APK como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: Fevira-apk
+          path: ${{ runner.temp }}/Fevira.apk
+          retention-days: 30
+
+      - name: Publicar o APK no branch apk
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/publicar"
+          cd "$RUNNER_TEMP/publicar"
+          cp "$RUNNER_TEMP/Fevira.apk" .
+          cat > README.md <<'TEXTO'
+          # Fevira — aplicativo Android
+
+          Baixe o arquivo `Fevira.apk` deste branch no celular e toque nele para instalar
+          (o Android pede para permitir a instalação de apps desta fonte).
+
+          Ao abrir, informe o endereço do computador que executa o servidor do Fevira, na mesma rede Wi-Fi.
+          As instruções completas estão no README do branch `main`.
+          TEXTO
+          echo "Compilado a partir do commit ${GITHUB_SHA} em $(date -u '+%Y-%m-%d %H:%M UTC')." >> README.md
+          git init -q -b apk
+          git add Fevira.apk README.md
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "APK do Fevira (commit ${GITHUB_SHA::7})"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" apk

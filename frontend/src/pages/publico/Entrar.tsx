@@ -4,6 +4,7 @@ import { mensagemDeErro } from "../../api";
 import { useAuth } from "../../auth";
 import { Aviso, Campo } from "../../components/ui";
 import { emailValido } from "../../format";
+import { ehAppNativo, enderecoServidor } from "../../plataforma";
 
 const DEMO = [
   { rotulo: "Beneficiária (Premium)", email: "maria@fevira.com.br", senha: "Fevira@123" },
@@ -76,6 +77,11 @@ export default function Entrar() {
           <button className="btn btn-primario btn-bloco" disabled={enviando}>{enviando ? "Entrando..." : "Entrar"}</button>
         </form>
         <p style={{ marginTop: "1rem" }}>Ainda não tem conta? <Link to="/cadastro">Criar conta</Link></p>
+        {ehAppNativo() && (
+          <p className="texto-fraco" style={{ marginTop: "0.5rem" }}>
+            Servidor: {enderecoServidor()?.replace(/^http:\/\//, "")} · <Link to="/servidor">Alterar</Link>
+          </p>
+        )}
         <div className="contas-demo">
           <strong>Contas de demonstração</strong>
           <ul style={{ margin: "0.4rem 0 0", paddingLeft: "1.1rem" }}>

@@ -109,6 +109,7 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["Content-Disposition"],  # o aplicativo lê o nome dos arquivos exportados
 )
 
 
