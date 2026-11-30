@@ -1,4 +1,4 @@
-# Manual Técnico – Fevira 1.0.0
+# Manual Técnico – Fevira 1.1.0
 
 Este manual descreve a arquitetura, as tecnologias, a organização do código, o banco de dados, a configuração, a
 execução e a manutenção do Fevira. As instruções rápidas de instalação estão no [README](../README.md).
@@ -34,6 +34,7 @@ Na execução local, o backend também serve o frontend compilado (`frontend/dis
 | Relatórios | Python | ReportLab 5 (PDF), openpyxl 3.1 (XLSX), csv (padrão) |
 | Testes | Python | pytest 9, httpx (TestClient), Playwright (E2E) |
 | Frontend | TypeScript 5.9 | React 19, React Router 7, Recharts 3, Leaflet 1.9 / React-Leaflet 5, qrcode.react 4, Vite 8 |
+| Aplicativo Android | Java (gerado pelo Capacitor) | Capacitor 8.6 (core, android, app, filesystem, share), Gradle 8.14, Android SDK 36 (mínimo Android 7.0) |
 | Fontes | – | Atkinson Hyperlegible e Bricolage Grotesque (empacotadas localmente via Fontsource) |
 
 As versões exatas estão em `backend/requirements.txt` e em `frontend/package-lock.json`.
@@ -76,6 +77,23 @@ notificações) → **ORM** (persistência) → **resposta** serializada.
 | `pages/admin` | Dashboard, unidades, planos, usuários, empresas, logs, comunicados |
 | `pages/comum` | Rede, unidade, pagamento, faturas, relatórios, suporte, notificações, perfil |
 | `public/` | Ícones, `manifest.webmanifest` e `sw.js` (PWA) |
+| `plataforma.ts` | Recursos do aplicativo Android: endereço do servidor, teste de conexão, entrega de arquivos baixados |
+| `android/` + `capacitor.config.json` | Projeto Android (Capacitor 8) que empacota a interface em um APK |
+
+#### Aplicativo Android
+
+O APK contém a interface compilada (`dist`) e é aberto em uma WebView com origem `http://localhost`. As chamadas à API
+vão para o endereço informado pelo usuário na tela `/servidor` (guardado no armazenamento local do aplicativo); no
+navegador, a API continua na mesma origem da página. Por isso o backend libera `http://localhost` no CORS e expõe o
+cabeçalho `Content-Disposition`, usado para nomear os arquivos exportados, que o aplicativo grava em cache e entrega
+pelo menu de compartilhamento do Android (plugins `@capacitor/filesystem` e `@capacitor/share`). O botão Voltar segue o
+histórico de telas (`@capacitor/app`). O manifesto pede permissão de localização (busca de unidades próximas) e
+permite HTTP na rede local. A assinatura usa uma chave de depuração fixa (`android/app/fevira-debug.keystore`, senha
+pública `android`), para que novas versões instalem por cima; ela não serve para publicar na Play Store, que exige uma
+chave de release mantida fora do repositório.
+
+O workflow `.github/workflows/android.yml` compila o APK a cada alteração em `frontend/` (ou manualmente, em Actions >
+APK Android > Run workflow) e publica `Fevira.apk` no branch `apk`, além de guardá-lo como artefato da execução.
 
 ## 4. Estrutura do banco de dados
 

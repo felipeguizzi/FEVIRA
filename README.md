@@ -45,6 +45,7 @@ intenções TF-IDF + regressão logística, com scikit-learn). Detalhes no [Manu
 | IA | scikit-learn, NumPy |
 | Relatórios | ReportLab (PDF), openpyxl (XLSX), CSV |
 | Frontend | React 19, TypeScript, Vite, React Router, Recharts, Leaflet/OpenStreetMap, PWA (manifest e service worker) |
+| Aplicativo Android | Capacitor 8 (APK gerado pelo GitHub Actions) |
 | Testes | pytest (91 testes de API/regras), Playwright (30 testes de navegação E2E) |
 | Documentação da API | OpenAPI 3 / Swagger UI em `/api/docs` |
 
@@ -146,6 +147,37 @@ Com o sistema aberto no Chrome/Edge (computador ou Android), use **Instalar apli
 iPhone (Safari), use **Compartilhar → Adicionar à Tela de Início**. Para instalar pelo celular, o sistema precisa
 estar acessível pela rede (por exemplo, `uvicorn app.main:app --host 0.0.0.0`) e, fora do `localhost`, servido via HTTPS.
 
+### Aplicativo Android (APK)
+
+O APK é gerado automaticamente pelo GitHub Actions a cada alteração do frontend e fica no branch
+[`apk`](https://github.com/felipeguizzi/FEVIRA/tree/apk) (arquivo `Fevira.apk`). Ele traz a interface instalada no
+celular e se conecta ao servidor que roda no computador, pela rede Wi-Fi.
+
+1. No computador, inicie o servidor aceitando conexões da rede local:
+   ```bash
+   cd backend
+   python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+   ```
+   Se o Windows perguntar, permita o acesso do Python em **redes privadas**.
+2. Descubra o IP do computador: no Windows, `ipconfig` (campo **Endereço IPv4** da rede Wi-Fi); no macOS,
+   `ipconfig getifaddr en0`; no Linux, `hostname -I`.
+3. No celular, baixe [Fevira.apk](https://github.com/felipeguizzi/FEVIRA/raw/apk/Fevira.apk), toque no arquivo e
+   permita a instalação de apps dessa fonte quando o Android pedir.
+4. Abra o Fevira, informe o IP (por exemplo, `192.168.0.10`; a porta 8000 é usada quando nenhuma é informada) e toque
+   em **Conectar**. O celular e o computador precisam estar na mesma rede Wi-Fi.
+
+O endereço pode ser trocado depois pelo link **Alterar**, na tela de login. Se você criou um `backend/.env`, mantenha
+`http://localhost` em `CORS_ORIGINS` (veja o `.env.example`), pois é a origem usada pelo aplicativo.
+
+Para compilar o APK localmente (requer Android Studio ou Android SDK com JDK 21):
+
+```bash
+cd frontend
+npm run build
+npx cap sync android
+cd android && ./gradlew assembleDebug    # gera app/build/outputs/apk/debug/app-debug.apk
+```
+
 ## Testes
 
 ```bash
@@ -182,10 +214,12 @@ FEVIRA/
 │   ├── tests/                 # testes automatizados (pytest)
 │   └── requirements.txt
 ├── frontend/
+│   ├── android/               # projeto Android (Capacitor) que gera o APK
 │   ├── public/                # ícones, manifest e service worker (PWA)
 │   └── src/
 │       ├── components/        # layout, mapa, carteirinha, componentes de interface
 │       └── pages/             # telas: publico, membro, empresa, parceiro, admin, comum
+├── .github/workflows/         # compilação automática do APK
 ├── e2e/                       # testes de navegação (Playwright)
 └── docs/                      # manuais, API, regras, testes, diagramas, banco e evidências
 ```

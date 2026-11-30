@@ -1,5 +1,11 @@
 # Histórico de versões – Fevira
 
+## [1.1.0] – Aplicativo Android
+- APK para Android gerado automaticamente (Capacitor 8 + GitHub Actions) e publicado no branch `apk`.
+- Tela de configuração do servidor no aplicativo, com teste de conexão e validação do endereço.
+- Exportações e dados pessoais entregues pelo menu de compartilhamento do Android.
+- Backend: CORS para a origem do aplicativo e cabeçalho `Content-Disposition` exposto.
+
 ## [1.0.0] – Versão final (Sprint 12, Code Freeze)
 - Sistema completo e estável para apresentação: 4 perfis, 79 endpoints, 21 tabelas, componente de IA integrado.
 - 91 testes automatizados da API e 30 testes de navegação E2E aprovados.
