@@ -1,0 +1,26 @@
+# Publicação de demonstração do Fevira no Render (plano gratuito).
+# Uso: no Render, New > Blueprint > selecione este repositório > Apply.
+# Um único serviço compila a interface (React) e executa a API (FastAPI), que também serve as telas.
+services:
+  - type: web
+    name: fevira
+    runtime: python
+    plan: free
+    region: virginia
+    branch: main
+    buildCommand: pip install -r backend/requirements.txt && cd frontend && npm ci && npm run build
+    startCommand: cd backend && python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/saude
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.18
+      - key: NODE_VERSION
+        value: "22"
+      # Chaves geradas pelo Render na criação do serviço (não ficam no repositório)
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PAYMENT_WEBHOOK_SECRET
+        generateValue: true
+      # Ambiente de demonstração: mantém o gateway de pagamento em modo sandbox
+      - key: FEVIRA_ENV
+        value: demonstracao

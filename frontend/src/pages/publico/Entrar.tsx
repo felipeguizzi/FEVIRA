@@ -79,7 +79,7 @@ export default function Entrar() {
         <p style={{ marginTop: "1rem" }}>Ainda não tem conta? <Link to="/cadastro">Criar conta</Link></p>
         {ehAppNativo() && (
           <p className="texto-fraco" style={{ marginTop: "0.5rem" }}>
-            Servidor: {enderecoServidor()?.replace(/^http:\/\//, "")} · <Link to="/servidor">Alterar</Link>
+            Servidor: {enderecoServidor()?.replace(/^https?:\/\//, "")} · <Link to="/servidor">Alterar</Link>
           </p>
         )}
         <div className="contas-demo">

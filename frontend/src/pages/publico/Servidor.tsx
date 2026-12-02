@@ -8,7 +8,7 @@ import { LadoMarca } from "./Entrar";
 /** Tela do aplicativo Android para informar o endereço do computador que executa o servidor do Fevira. */
 export default function Servidor() {
   const atual = enderecoServidor();
-  const [texto, setTexto] = useState(atual ? atual.replace(/^http:\/\//, "") : "");
+  const [texto, setTexto] = useState(atual ? atual.replace(/^https?:\/\//, "") : "");
   const [erroCampo, setErroCampo] = useState<string | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [testando, setTestando] = useState(false);
@@ -22,7 +22,7 @@ export default function Servidor() {
     setErro(null);
     const base = normalizarEndereco(texto);
     if (!base) {
-      setErroCampo("Informe um endereço como 192.168.0.10 ou 192.168.0.10:8000.");
+      setErroCampo("Informe um endereço como fevira.onrender.com ou 192.168.0.10.");
       return;
     }
     setErroCampo(null);
@@ -45,23 +45,23 @@ export default function Servidor() {
       <div className="formulario">
         <h1>Servidor</h1>
         <p className="texto-fraco">
-          Informe o endereço do computador onde o Fevira está em execução. O celular e o computador precisam estar
-          na mesma rede Wi-Fi.
+          Informe o endereço do site do Fevira ou do computador onde ele está em execução. No caso do computador, o
+          celular precisa estar na mesma rede Wi-Fi.
         </p>
         {erro && <Aviso tipo="erro">{erro}</Aviso>}
         <form onSubmit={conectar} noValidate>
           <Campo id="servidor" rotulo="Endereço do servidor" erro={erroCampo ?? undefined}
-            dica="Exemplo: 192.168.0.10 (a porta 8000 é usada quando nenhuma é informada).">
+            dica="Exemplos: fevira.onrender.com (site) ou 192.168.0.10 (computador; a porta 8000 é usada quando nenhuma é informada).">
             <input id="servidor" inputMode="url" autoCapitalize="none" autoCorrect="off" spellCheck={false}
-              placeholder="192.168.0.10" value={texto} onChange={(e) => setTexto(e.target.value)}
+              placeholder="fevira.onrender.com" value={texto} onChange={(e) => setTexto(e.target.value)}
               aria-invalid={!!erroCampo} />
           </Campo>
           <button className="btn btn-primario btn-bloco" disabled={testando}>
-            {testando ? "Testando a conexão..." : "Conectar"}
+            {testando ? "Testando a conexão (pode levar até 1 minuto)..." : "Conectar"}
           </button>
         </form>
         <div className="contas-demo">
-          <strong>Como encontrar o endereço</strong>
+          <strong>Servidor no seu computador</strong>
           <ol style={{ margin: "0.4rem 0 0", paddingLeft: "1.1rem" }}>
             <li>No computador, inicie o servidor com
               <code style={{ display: "block", margin: "0.25rem 0", wordBreak: "break-all" }}>
