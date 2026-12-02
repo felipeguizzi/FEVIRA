@@ -213,8 +213,9 @@ são cancelados e os dados pessoais são anonimizados.
 ## 9. Instalar no celular ou no computador
 
 - **Aplicativo Android (APK):** baixe o arquivo `Fevira.apk` (link no README do projeto), toque nele e permita a
-  instalação. Na primeira abertura, informe o endereço do computador onde o Fevira está em execução (por exemplo,
-  `192.168.0.10`) e toque em **Conectar**. O celular precisa estar na mesma rede Wi-Fi do computador. Para trocar o
+  instalação. Na primeira abertura, informe o endereço do site do Fevira (por exemplo, `fevira.onrender.com`) ou do
+  computador onde ele está em execução (por exemplo, `192.168.0.10`, com o celular na mesma rede Wi-Fi) e toque em
+  **Conectar**. Para trocar o
   endereço depois, use o link **Alterar** na tela de login. Relatórios e dados exportados abrem o menu do Android para
   você escolher onde salvar ou com qual aplicativo abrir.
 - **Android ou computador (Chrome/Edge):** menu do navegador > **Instalar aplicativo**.

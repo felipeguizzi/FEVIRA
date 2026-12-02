@@ -147,6 +147,20 @@ Com o sistema aberto no Chrome/Edge (computador ou Android), use **Instalar apli
 iPhone (Safari), use **Compartilhar → Adicionar à Tela de Início**. Para instalar pelo celular, o sistema precisa
 estar acessível pela rede (por exemplo, `uvicorn app.main:app --host 0.0.0.0`) e, fora do `localhost`, servido via HTTPS.
 
+### Publicação online (demonstração)
+
+O arquivo `render.yaml` publica o Fevira no plano gratuito do [Render](https://render.com), com um endereço
+`https://...onrender.com` que abre no navegador do computador e do celular e no aplicativo Android.
+
+1. Crie uma conta no Render entrando com o GitHub (não é preciso cartão de crédito).
+2. No painel, clique em **New > Blueprint**, escolha este repositório e clique em **Apply**.
+3. Aguarde o primeiro deploy (cerca de 5 minutos) e abra o endereço exibido no serviço **fevira**.
+
+Limitações do plano gratuito: o serviço "dorme" após 15 minutos sem acesso e leva cerca de 1 minuto para acordar no
+acesso seguinte; ao acordar, o banco SQLite é recriado com os dados de demonstração (alterações feitas antes são
+perdidas). Para uma apresentação, abra o endereço alguns minutos antes. O pagamento continua em modo sandbox
+(`FEVIRA_ENV=demonstracao`).
+
 ### Aplicativo Android (APK)
 
 O APK é gerado automaticamente pelo GitHub Actions a cada alteração do frontend e fica no branch
@@ -165,6 +179,9 @@ celular e se conecta ao servidor que roda no computador, pela rede Wi-Fi.
    permita a instalação de apps dessa fonte quando o Android pedir.
 4. Abra o Fevira, informe o IP (por exemplo, `192.168.0.10`; a porta 8000 é usada quando nenhuma é informada) e toque
    em **Conectar**. O celular e o computador precisam estar na mesma rede Wi-Fi.
+
+Se o Fevira estiver publicado online (seção anterior), basta informar o endereço do site, como
+`fevira.onrender.com`, sem precisar do computador ligado.
 
 O endereço pode ser trocado depois pelo link **Alterar**, na tela de login. Se você criou um `backend/.env`, mantenha
 `http://localhost` em `CORS_ORIGINS` (veja o `.env.example`), pois é a origem usada pelo aplicativo.
@@ -221,6 +238,7 @@ FEVIRA/
 │       └── pages/             # telas: publico, membro, empresa, parceiro, admin, comum
 ├── .github/workflows/         # compilação automática do APK
 ├── e2e/                       # testes de navegação (Playwright)
+├── render.yaml                # publicação de demonstração no Render
 └── docs/                      # manuais, API, regras, testes, diagramas, banco e evidências
 ```
 

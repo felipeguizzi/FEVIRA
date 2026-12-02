@@ -92,6 +92,10 @@ permite HTTP na rede local. A assinatura usa uma chave de depuração fixa (`and
 pública `android`), para que novas versões instalem por cima; ela não serve para publicar na Play Store, que exige uma
 chave de release mantida fora do repositório.
 
+Na tela `/servidor`, um IP ou nome da rede local sem protocolo vira `http://...:8000`; um domínio público vira
+`https://...` (por exemplo, `fevira.onrender.com`). O teste de conexão aguarda até 90 segundos em domínios públicos,
+porque um serviço gratuito em repouso demora para acordar.
+
 O workflow `.github/workflows/android.yml` compila o APK a cada alteração em `frontend/` (ou manualmente, em Actions >
 APK Android > Run workflow) e publica `Fevira.apk` no branch `apk`, além de guardá-lo como artefato da execução.
 
@@ -242,6 +246,14 @@ Swagger (`/api/docs`).
   `pip install ruff`). O frontend é verificado pelo TypeScript estrito durante `npm run build`.
 
 Detalhes e resultados: [TESTES.md](TESTES.md).
+
+#### Publicação de demonstração (Render)
+
+`render.yaml` descreve um serviço web gratuito no Render (runtime Python, que também tem Node): o build instala as
+dependências do backend e compila o frontend; o start executa o Uvicorn na porta `$PORT`, servindo API e telas. O
+Render gera `SECRET_KEY` e `PAYMENT_WEBHOOK_SECRET`; `FEVIRA_ENV=demonstracao` mantém o pagamento sandbox ativo. Como o
+disco do plano gratuito é efêmero, o banco SQLite é recriado com os dados de demonstração a cada início (`AUTO_SEED`).
+Para dados persistentes, use um PostgreSQL gerenciado e informe `DATABASE_URL`.
 
 ## 11. Manutenção e continuidade
 

@@ -5,6 +5,7 @@
 - Tela de configuração do servidor no aplicativo, com teste de conexão e validação do endereço.
 - Exportações e dados pessoais entregues pelo menu de compartilhamento do Android.
 - Backend: CORS para a origem do aplicativo e cabeçalho `Content-Disposition` exposto.
+- Publicação de demonstração no Render (`render.yaml`); o aplicativo aceita o endereço do site publicado.
 
 ## [1.0.0] – Versão final (Sprint 12, Code Freeze)
 - Sistema completo e estável para apresentação: 4 perfis, 79 endpoints, 21 tabelas, componente de IA integrado.
