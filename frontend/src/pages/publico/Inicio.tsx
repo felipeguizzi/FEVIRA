@@ -56,7 +56,7 @@ export default function PaginaInicial() {
               <Link className="btn btn-secundario" to="/rede">Ver unidades perto de mim</Link>
             </div>
             <p className="texto-pequeno texto-fraco" style={{ marginTop: "1rem" }}>
-              A partir de {planos.dados ? new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(planos.dados[0]?.preco_mensal ?? 0) : "R$ 89,90"} por mês.
+              A partir de {planos.dados ? new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(planos.dados[0]?.preco_mensal ?? 0) : "R$ 269,70"} por mês.
               Para empresas, desconto de até 15% por colaborador.
             </p>
           </div>

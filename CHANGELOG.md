@@ -1,5 +1,11 @@
 # Histórico de versões – Fevira
 
+## [1.1.1] – Novos preços dos planos
+- Mensalidades triplicadas: Básico R$ 269,70, Intermediário R$ 569,70 e Premium R$ 1.049,70.
+- Orçamentos dos perfis de demonstração ajustados na mesma proporção, para a recomendação de planos manter o mesmo
+  resultado nas contas de exemplo.
+- Testes e documentação (requisitos e regras, testes, roteiro de apresentação) atualizados com os novos valores.
+
 ## [1.1.0] – Aplicativo Android
 - APK para Android gerado automaticamente (Capacitor 8 + GitHub Actions) e publicado no branch `apk`.
 - Tela de configuração do servidor no aplicativo, com teste de conexão e validação do endereço.

@@ -68,15 +68,15 @@ EXAMES = ["Exames laboratoriais", "Raio-X", "Ultrassonografia", "Eletrocardiogra
           "Tomografia", "Ressonância Magnética", "Mamografia", "Endoscopia"]
 
 PLANOS = [
-    {"nome": "Básico", "slug": "basico", "nivel": 1, "preco_mensal": 89.90, "limite_consultas_mes": 3, "limite_exames_mes": 2,
+    {"nome": "Básico", "slug": "basico", "nivel": 1, "preco_mensal": 269.70, "limite_consultas_mes": 3, "limite_exames_mes": 2,
          "inclui_pronto_socorro": False, "inclui_internacao": False, "inclui_telemedicina": True, "destaque": False,
          "descricao": "Acesso às clínicas e laboratórios essenciais da rede, ideal para consultas de rotina e "
                    "check-ups. Sem carência e sem fidelidade."},
-    {"nome": "Intermediário", "slug": "intermediario", "nivel": 2, "preco_mensal": 189.90, "limite_consultas_mes": 6,
+    {"nome": "Intermediário", "slug": "intermediario", "nivel": 2, "preco_mensal": 569.70, "limite_consultas_mes": 6,
          "limite_exames_mes": 6, "inclui_pronto_socorro": True, "inclui_internacao": False, "inclui_telemedicina": True,
          "destaque": True, "descricao": "Inclui hospitais da rede padrão e pronto-socorro 24h, com mais consultas e "
                                   "exames por mês. O melhor custo-benefício para quem usa com frequência."},
-    {"nome": "Premium", "slug": "premium", "nivel": 3, "preco_mensal": 349.90, "limite_consultas_mes": None,
+    {"nome": "Premium", "slug": "premium", "nivel": 3, "preco_mensal": 1049.70, "limite_consultas_mes": None,
          "limite_exames_mes": 15, "inclui_pronto_socorro": True, "inclui_internacao": True, "inclui_telemedicina": True,
          "destaque": False, "descricao": "Toda a rede credenciada, incluindo hospitais e centros de diagnóstico "
                                    "premium, consultas ilimitadas, pronto-socorro e cobertura de internação."},
@@ -378,7 +378,7 @@ class _Seeder:
         # ---------------- beneficiários principais (credenciais documentadas no README)
         self.maria = self.membro("Maria Eduarda Silva", "maria@fevira.com.br", date(1988, 3, 14), BAIRROS_SP[0],
                                  {"frequencia": FrequenciaUso.ALTA, "condicoes": ["Hipertensão"],
-                                  "especialidades": ["Cardiologia", "Dermatologia"], "orcamento": 400.0,
+                                  "especialidades": ["Cardiologia", "Dermatologia"], "orcamento": 1200.0,
                                   "hospitais": True}, criado=self.agora - timedelta(days=200))
         a = self.assinatura_com_historico(self.maria, p["premium"], 6)
         self.historico_atendimentos(self.maria, a, 0.55, [self.unidades[0], self.unidades[6], self.unidades[12],
@@ -388,7 +388,7 @@ class _Seeder:
 
         self.joao = self.membro("João Pedro Santos", "joao@fevira.com.br", date(1979, 9, 2), BAIRROS_SP[2],
                                 {"frequencia": FrequenciaUso.MEDIA, "condicoes": ["Diabetes"],
-                                 "especialidades": ["Endocrinologia"], "orcamento": 250.0},
+                                 "especialidades": ["Endocrinologia"], "orcamento": 750.0},
                                 criado=self.agora - timedelta(days=150))
         a = self.assinatura_com_historico(self.joao, p["intermediario"], 4)
         self.historico_atendimentos(self.joao, a, 0.45, [self.unidades[2], self.unidades[17], self.unidades[11]])
@@ -396,14 +396,14 @@ class _Seeder:
 
         self.ana = self.membro("Ana Beatriz Costa", "ana@fevira.com.br", date(1997, 6, 21), BAIRROS_SP[3],
                                {"frequencia": FrequenciaUso.BAIXA, "especialidades": ["Psicologia"],
-                                "orcamento": 120.0}, criado=self.agora - timedelta(days=100))
+                                "orcamento": 360.0}, criado=self.agora - timedelta(days=100))
         a = self.assinatura_com_historico(self.ana, p["basico"], 3)
         self.historico_atendimentos(self.ana, a, 0.3, [self.unidades[7], self.unidades[5]])
 
         # beneficiário sem plano (para demonstrar contratação e recomendação)
         self.membro("Carlos Henrique Rocha", "carlos@fevira.com.br", date(1965, 11, 30), BAIRROS_SP[5],
                     {"frequencia": FrequenciaUso.ALTA, "condicoes": ["Hipertensão", "Colesterol"],
-                     "especialidades": ["Cardiologia"], "orcamento": 300.0})
+                     "especialidades": ["Cardiologia"], "orcamento": 900.0})
 
         # beneficiária inadimplente (assinatura suspensa)
         self.lia = self.membro("Lívia Fernandes", "livia@fevira.com.br", date(1991, 1, 9), BAIRROS_SP[6],

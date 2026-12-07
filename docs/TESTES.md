@@ -39,7 +39,7 @@ sem erros de JavaScript no console. A lista dos casos E2E está em [evidencias/r
 | CT13 | Pagamento | Cartão recusado (final 0002) | Pagamento RECUSADO, assinatura continua pendente | Aprovado |
 | CT14 | Pagamento | PIX + webhook com assinatura HMAC válida/inválida | Ativação / 401 | Aprovado |
 | CT15 | Pagamento | Pagar fatura já paga | 409 | Aprovado |
-| CT16 | Assinatura | Upgrade com período cheio e com 15 dias restantes | Cobrança proporcional (≈ R$ 260,00 e R$ 50,00) e troca após pagamento | Aprovado |
+| CT16 | Assinatura | Upgrade com período cheio e com 15 dias restantes | Cobrança proporcional (≈ R$ 780,00 e R$ 150,00) e troca após pagamento | Aprovado |
 | CT17 | Assinatura | Downgrade agendado e desfeito | Próximo plano definido / removido | Aprovado |
 | CT18 | Assinatura | Cancelar e reativar | Cancelamento no fim do período / desfeito | Aprovado |
 | CT19 | Carteirinha | Validar por QR Code e por número; plano que não cobre; QR expirado | Válida / "não cobre" / "expirado" | Aprovado |

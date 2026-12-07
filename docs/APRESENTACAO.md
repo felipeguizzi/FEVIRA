@@ -56,7 +56,7 @@ Marcar **@pryscillabgoncalves** e **@antenorparnaiba**.
 |---|---|---|
 | 0–3 s | Pessoa preocupada com um boleto de plano de saúde | "Plano de saúde caro e cheio de carência?" |
 | 3–8 s | Abrindo o Fevira no celular | "Conheça o Fevira" |
-| 8–15 s | Escolhendo o plano e pagando com PIX | "A partir de R$ 89,90, sem carência" |
+| 8–15 s | Escolhendo o plano e pagando com PIX | "A partir de R$ 269,70, sem carência" |
 | 15–22 s | Carteirinha digital com QR Code | "Carteirinha na hora" |
 | 22–30 s | Perguntando ao assistente "tem cardiologista perto de mim?" | "IA que encontra o atendimento certo" |
 | 30–38 s | Agendando um horário | "Agende em segundos" |

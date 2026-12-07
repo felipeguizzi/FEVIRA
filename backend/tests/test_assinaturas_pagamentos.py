@@ -25,7 +25,7 @@ def test_fluxo_completo_contratacao_pagamento_carteirinha(client):
     assert r.json()["assinatura"]["status"] == "PENDENTE_PAGAMENTO"
     fatura_id = r.json()["fatura_id"]
     fatura = client.get(f"/api/faturas/{fatura_id}", headers=headers).json()
-    assert fatura["valor"] == 89.9 and fatura["pode_pagar"] is True
+    assert fatura["valor"] == 269.7 and fatura["pode_pagar"] is True
     assert client.get("/api/carteirinha", headers=headers).status_code == 404  # ainda não pago
 
     pagamento = client.post(f"/api/faturas/{fatura_id}/pagar", json=CARTAO_OK, headers=headers).json()
@@ -114,7 +114,7 @@ def test_upgrade_proporcional(client):
     assert r.status_code == 200, r.text
     corpo = r.json()
     assert corpo["tipo"] == "UPGRADE" and corpo["fatura_id"]
-    assert 255 < corpo["valor"] <= 260.0  # (349,90 - 89,90) * ~30/30 dias restantes
+    assert 765 < corpo["valor"] <= 780.0  # (1.049,70 - 269,70) * ~30/30 dias restantes
     assert client.get("/api/assinaturas/minha", headers=headers).json()["assinatura"]["plano"]["slug"] == "basico"
     client.post(f"/api/faturas/{corpo['fatura_id']}/pagar", json=CARTAO_OK, headers=headers)
     assert client.get("/api/assinaturas/minha", headers=headers).json()["assinatura"]["plano"]["slug"] == "premium"
@@ -129,7 +129,7 @@ def test_upgrade_metade_do_periodo(client):
         db.commit()
     valor = client.post("/api/assinaturas/alterar", json={"plano_id": plano_id(client, "intermediario")},
                         headers=headers).json()["valor"]
-    assert abs(valor - 50.0) < 0.5  # (189,90 - 89,90) * 15/30
+    assert abs(valor - 150.0) < 1.5  # (569,70 - 269,70) * 15/30
 
 
 def test_downgrade_agendado_e_desfazer(client):

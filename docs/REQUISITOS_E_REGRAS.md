@@ -65,9 +65,9 @@ acessa as unidades de nível menor ou igual a N.
 
 | Plano | Nível | Mensalidade | Consultas/mês | Exames/mês | Pronto-socorro | Internação | Telemedicina |
 |---|---|---|---|---|---|---|---|
-| Básico | 1 | R$ 89,90 | 3 | 2 | Não | Não | Sim |
-| Intermediário | 2 | R$ 189,90 | 6 | 6 | Sim | Não | Sim |
-| Premium | 3 | R$ 349,90 | Ilimitadas | 15 | Sim | Sim | Sim |
+| Básico | 1 | R$ 269,70 | 3 | 2 | Não | Não | Sim |
+| Intermediário | 2 | R$ 569,70 | 6 | 6 | Sim | Não | Sim |
+| Premium | 3 | R$ 1.049,70 | Ilimitadas | 15 | Sim | Sim | Sim |
 
 **RN02 – Sem carência.** A assinatura é ativada no pagamento da primeira fatura. Cada período dura um mês (até o mesmo
 dia do mês seguinte).

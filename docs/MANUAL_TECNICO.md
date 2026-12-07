@@ -1,4 +1,4 @@
-# Manual Técnico – Fevira 1.1.0
+# Manual Técnico – Fevira 1.1.1
 
 Este manual descreve a arquitetura, as tecnologias, a organização do código, o banco de dados, a configuração, a
 execução e a manutenção do Fevira. As instruções rápidas de instalação estão no [README](../README.md).

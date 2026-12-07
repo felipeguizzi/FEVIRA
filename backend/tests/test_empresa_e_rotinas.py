@@ -43,7 +43,7 @@ def test_fluxo_corporativo_completo(client):
     empresa = client.get("/api/empresa", headers=h).json()
     assert empresa["colaboradores_total"] == 10 and empresa["desconto_percentual"] == 10
     fatura = client.post("/api/empresa/faturas/gerar", headers=h).json()
-    assert abs(fatura["valor"] - 10 * 189.90 * 0.9) < 0.01
+    assert abs(fatura["valor"] - 10 * 569.70 * 0.9) < 0.01
     assert client.post("/api/empresa/faturas/gerar", headers=h).status_code == 422  # não duplica
     pix = client.post(f"/api/faturas/{fatura['fatura_id']}/pagar", headers=h, json={"metodo": "PIX"}).json()
     client.post(f"/api/pagamentos/{pix['id']}/confirmar-sandbox", headers=h)
@@ -96,7 +96,7 @@ def test_downgrade_aplicado_na_renovacao(client):
     minha = client.get("/api/assinaturas/minha", headers=headers).json()["assinatura"]
     assert minha["plano"]["slug"] == "basico" and minha["proximo_plano"] is None
     ultima = client.get("/api/faturas", headers=headers).json()["itens"][0]
-    assert ultima["valor"] == 89.9
+    assert ultima["valor"] == 269.7
 
 
 def test_cancelamento_efetivado_na_renovacao(client):
